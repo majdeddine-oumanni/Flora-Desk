@@ -4,9 +4,22 @@
   "description": "FloraDesk — Nursery inventory management dashboard with agricultural weather information",
   "scripts": {
     "build:css": "tailwindcss -i ./css/input.css -o ./css/output.css --minify",
-    "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch"
+    "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "server": "json-server --watch ./data/plants.json"
   },
   "devDependencies": {
+    "json-server": "^0.17.4",
     "tailwindcss": "^4.0.0"
-  }
+  },
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/majdeddine-oumanni/Flora-Desk.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/majdeddine-oumanni/Flora-Desk/issues"
+  },
+  "homepage": "https://github.com/majdeddine-oumanni/Flora-Desk#readme"
 }
