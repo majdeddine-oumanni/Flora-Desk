@@ -1,7 +1,8 @@
 let cardsContainer = document.querySelector(".cards-container");
 
 export async function plantsLoading(plants) {
-    
+    if (!cardsContainer) return;
+
     cardsContainer.innerHTML = "";
 
     plants.forEach(plant => {
