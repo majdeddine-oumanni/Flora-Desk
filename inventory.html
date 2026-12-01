@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-app-bg">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk — Plant Inventory</title>
+
+  <!-- Inter Font Family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="css/output.css">
+</head>
+
+<body
+  class="min-h-full flex flex-col lg:flex-row text-charcoal-800 bg-app-bg antialiased selection:bg-forest-100 selection:text-forest-900 overflow-x-hidden">
+
+  <!-- ========================================================================= -->
+  <!-- A. DESKTOP SIDEBAR NAVIGATION                                             -->
+  <!-- ========================================================================= -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 z-30 bg-surface border-r border-charcoal-200">
+    <!-- Brand Header -->
+    <div class="flex items-center gap-3 px-6 h-20 border-b border-charcoal-100">
+      <div
+        class="flex items-center justify-center w-10 h-10 rounded-xl bg-forest-800 text-white shadow-sm ring-4 ring-forest-50">
+        <!-- Botanical Sprout Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 20h10" />
+          <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+          <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4.1 5.5.8z" />
+          <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+        </svg>
+      </div>
+      <div>
+        <span class="block text-xl font-bold tracking-tight text-forest-800 leading-none">FloraDesk</span>
+        <span class="block text-[11px] font-medium uppercase tracking-wider text-sage-600 mt-1">Nursery Manager</span>
+      </div>
+    </div>
+
+    <!-- Main Navigation Links (Settings removed) -->
+    <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto" aria-label="Main Navigation">
+      <!-- Dashboard -->
+      <a href="index.html"
+        class="flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-charcoal-600 hover:text-forest-800 hover:bg-sage-50 transition-colors">
+        <!-- Layout Dashboard Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-charcoal-400 group-hover:text-forest-800"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <rect width="7" height="9" x="3" y="3" rx="1" />
+          <rect width="7" height="5" x="14" y="3" rx="1" />
+          <rect width="7" height="9" x="14" y="12" rx="1" />
+          <rect width="7" height="5" x="3" y="16" rx="1" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <!-- Active Item: Plant Inventory -->
+      <a href="inventory.html"
+        class="flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-semibold bg-forest-50 text-forest-800 border-l-4 border-forest-800 shadow-xs transition-colors"
+        aria-current="page">
+        <!-- Sprout / Plant Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-forest-800" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 10a6 6 0 0 0-6-6c0 3.3 2.7 6 6 6Z" />
+          <path d="M12 10a6 6 0 0 1 6-6c0 3.3-2.7 6-6 6Z" />
+          <path d="M12 14v8" />
+          <path d="M12 14a6 6 0 0 0-6 6" />
+          <path d="M12 14a6 6 0 0 1 6 6" />
+        </svg>
+        <span>Plant Inventory</span>
+      </a>
+
+      <!-- Weather -->
+      <a href="weather.html"
+        class="flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-charcoal-600 hover:text-forest-800 hover:bg-sage-50 transition-colors">
+        <!-- Sun Cloud Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-charcoal-400 group-hover:text-forest-800"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="M20 12h2" />
+          <path d="m19.07 4.93-1.41 1.41" />
+          <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+          <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+        </svg>
+        <span>Weather</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Bottom Profile Section -->
+    <div class="p-4 border-t border-charcoal-200">
+      <div class="flex items-center gap-3 p-2.5 rounded-xl bg-charcoal-100/60 border border-charcoal-200/60">
+        <div class="relative flex-shrink-0">
+          <div
+            class="w-10 h-10 rounded-full bg-forest-800 text-white flex items-center justify-center font-semibold text-sm shadow-xs">
+            AF
+          </div>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-forest-500 ring-2 ring-white"
+            title="Online"></span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold text-charcoal-900 truncate">Admin FloraDesk</p>
+          <p class="text-xs text-charcoal-500 truncate">Nursery Manager</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- MOBILE TOP BAR & NAVIGATION                                               -->
+  <!-- ========================================================================= -->
+  <div class="lg:hidden w-full bg-surface border-b border-charcoal-200 sticky top-0 z-40">
+    <div class="flex items-center justify-between px-4 h-16">
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-forest-800 text-white shadow-xs">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 20h10" />
+            <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4.1 5.5.8z" />
+          </svg>
+        </div>
+        <span class="text-lg font-bold text-forest-800 tracking-tight">FloraDesk</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" class="p-2 rounded-lg text-charcoal-600 hover:bg-charcoal-100 focus-ring"
+          aria-label="Open mobile menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar Links -->
+    <div class="flex items-center gap-2 px-4 py-2 overflow-x-auto border-t border-charcoal-100 bg-sage-50/50">
+      <a href="index.html"
+        class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-charcoal-700 hover:bg-white whitespace-nowrap">Dashboard</a>
+      <a href="inventory.html"
+        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-forest-800 text-white shadow-xs whitespace-nowrap">Plant
+        Inventory</a>
+      <a href="weather.html"
+        class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-charcoal-700 hover:bg-white whitespace-nowrap">Weather</a>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN APPLICATION CONTENT AREA                                             -->
+  <!-- ========================================================================= -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b border-charcoal-200">
+      <div class="flex items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
+        <div>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-charcoal-500 font-medium mb-1">
+            <a href="index.html" class="hover:text-forest-800 transition-colors">Home</a>
+            <span class="text-charcoal-400" aria-hidden="true">/</span>
+            <span class="text-forest-800 font-semibold" aria-current="page">Plant Inventory</span>
+          </nav>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-charcoal-900">Plant Inventory</h1>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <button type="button"
+            class="relative p-2.5 rounded-xl text-charcoal-600 hover:text-forest-800 hover:bg-sage-50 border border-charcoal-200/80 transition-colors focus-ring"
+            aria-label="View notifications">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-critical-600 ring-2 ring-white"></span>
+          </button>
+
+          <div class="flex items-center gap-3 pl-2 sm:pl-3 border-l border-charcoal-200">
+            <div
+              class="w-9 h-9 rounded-full bg-forest-800 text-white flex items-center justify-center font-semibold text-xs shadow-xs">
+              AF
+            </div>
+            <div class="hidden sm:block text-left">
+              <span class="block text-xs font-semibold text-charcoal-900 leading-tight">Admin FloraDesk</span>
+              <span class="block text-[11px] text-charcoal-500 leading-tight">Morocco (Hub 1)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 sm:px-6 lg:px-8 py-8 space-y-8 max-w-7xl w-full mx-auto" id="inventory-content">
+
+      <!-- Section Header with Add Plant Button -->
+      <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-charcoal-900">Plant Inventory</h2>
+          <p class="text-sm text-charcoal-500">Manage and monitor all your nursery plants.</p>
+        </div>
+        <a href="add-plant.html"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-medium text-sm shadow-sm transition-colors focus-ring cursor-pointer self-start sm:self-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Add Plant</span>
+        </a>
+      </section>
+
+      <!-- Responsive Toolbar (Search, Category Filter, Sort Dropdown) -->
+      <section class="p-4 sm:p-5 rounded-2xl bg-white border border-charcoal-200 shadow-xs">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+
+          <!-- 1. Search Input -->
+          <div class="md:col-span-5 relative">
+            <label for="plant-search" class="sr-only">Search plants by name</label>
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-charcoal-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <input type="search" id="plant-search" placeholder="Search plants by name..."
+              class="w-full bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2.5 pl-10 pr-4 focus-ring placeholder-charcoal-400">
+          </div>
+
+          <!-- 2. Category Filter -->
+          <div class="md:col-span-4 relative">
+            <label for="category-filter" class="sr-only">Filter by category</label>
+            <select id="category-filter"
+              class="w-full appearance-none bg-charcoal-50 border border-charcoal-200 text-charcoal-800 text-sm rounded-xl py-2.5 pl-3.5 pr-9 focus-ring cursor-pointer">
+              <option value="all">All Categories</option>
+              <option value="indoor">Indoor Plants</option>
+              <option value="aromatic">Aromatic Plants</option>
+              <option value="fruit">Fruit Trees</option>
+              <option value="succulents">Succulents</option>
+              <option value="ornamental">Ornamental Plants</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-charcoal-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3. Sort Dropdown -->
+          <div class="md:col-span-3 relative">
+            <label for="sort-dropdown" class="sr-only">Sort plants</label>
+            <select id="sort-dropdown"
+              class="w-full appearance-none bg-charcoal-50 border border-charcoal-200 text-charcoal-800 text-sm rounded-xl py-2.5 pl-3.5 pr-9 focus-ring cursor-pointer">
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="price-asc">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+              <option value="quantity-asc">Quantity (Low to High)</option>
+              <option value="quantity-desc">Quantity (High to Low)</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-charcoal-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- G. PLANT INVENTORY CARDS (8 SAMPLE CARDS)                           -->
+      <!-- =================================================================== -->
+      <section aria-label="Plant Catalog Grid">
+        <div id="plant-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 cards-container">
+
+
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- H. REUSABLE EMPTY STATE (Hidden by default for future JS toggle)    -->
+        <!-- =================================================================== -->
+        <div id="empty-state"
+          class="hidden flex-col items-center justify-center p-12 text-center bg-white rounded-2xl border-2 border-dashed border-charcoal-200 mt-6">
+          <div class="w-16 h-16 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21 21-4.3-4.3" />
+              <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16z" />
+              <path d="M9 8v4" />
+              <path d="M9 14h.01" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-charcoal-900">No plants found</h3>
+          <p class="text-sm text-charcoal-500 max-w-sm mt-1">Try changing your search or filters to locate specific
+            inventory varieties.</p>
+          <button type="button" id="clear-filters-btn"
+            class="mt-5 px-4 py-2 rounded-xl bg-charcoal-100 hover:bg-charcoal-200 text-charcoal-800 text-xs font-semibold transition-colors focus-ring cursor-pointer">
+            Clear filters
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="mt-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-charcoal-200 bg-white text-xs text-charcoal-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-forest-800">FloraDesk</span>
+        <span>&bull; Professional Nursery Management &bull; Morocco</span>
+      </div>
+      <div>
+        <span>System Version 1.0.0 (UI Prototype)</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- I. ADD / EDIT PLANT MODAL (Hidden by default via CSS)                     -->
+  <!-- ========================================================================= -->
+  <div id="plant-modal"
+    class="hidden fixed inset-0 z-50 bg-charcoal-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+    role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 sm:p-7 border border-charcoal-200 my-8">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-charcoal-100">
+        <div>
+          <h2 id="modal-title" class="text-lg font-bold text-charcoal-900">Add New Plant</h2>
+          <p class="text-xs text-charcoal-500 mt-0.5">Fill in the nursery details below to update inventory stock.</p>
+        </div>
+        <button type="button"
+          class="p-2 text-charcoal-400 hover:text-charcoal-700 rounded-lg hover:bg-charcoal-100 transition-colors focus-ring cursor-pointer"
+          aria-label="Close modal" id="modal-close-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="plant-form" class="mt-5 space-y-4">
+        <div class="space-y-1">
+          <label for="modal-plant-name" class="block text-xs font-semibold text-charcoal-700">
+            Plant Common Name <span class="text-critical-600">*</span>
+          </label>
+          <input type="text" id="modal-plant-name" name="plantName" placeholder="e.g. Monstera Deliciosa" required
+            class="w-full bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 px-3 focus-ring">
+          <p class="text-xs text-critical-600 hidden" id="error-plant-name">Plant name is required.</p>
+        </div>
+
+        <div class="space-y-1">
+          <label for="modal-scientific-name" class="block text-xs font-semibold text-charcoal-700">
+            Scientific Name
+          </label>
+          <input type="text" id="modal-scientific-name" name="scientificName" placeholder="e.g. Monstera deliciosa"
+            class="w-full bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 px-3 focus-ring">
+          <p class="text-xs text-critical-600 hidden" id="error-scientific-name">Invalid scientific name format.</p>
+        </div>
+
+        <div class="space-y-1">
+          <label for="modal-category" class="block text-xs font-semibold text-charcoal-700">
+            Category (Catégorie) <span class="text-critical-600">*</span>
+          </label>
+          <div class="relative">
+            <select id="modal-category" name="category" required
+              class="w-full appearance-none bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 pl-3 pr-8 focus-ring cursor-pointer">
+              <option value="">Select category...</option>
+              <option value="Aromatique">Aromatique (Aromatic Plant)</option>
+              <option value="Plante d'intérieur">Plante d'intérieur (Indoor Plant)</option>
+              <option value="Arbre fruitier">Arbre fruitier (Fruit Tree)</option>
+              <option value="Succulente">Succulente (Succulent)</option>
+              <option value="Plante ornementale">Plante ornementale (Ornamental Plant)</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-charcoal-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+          <p class="text-xs text-critical-600 hidden" id="error-category">Please choose a category.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label for="modal-exposure" class="block text-xs font-semibold text-charcoal-700">
+              Sun Exposure (Exposition) <span class="text-critical-600">*</span>
+            </label>
+            <div class="relative">
+              <select id="modal-exposure" name="exposition" required
+                class="w-full appearance-none bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 pl-3 pr-8 focus-ring cursor-pointer">
+                <option value="">Select exposure...</option>
+                <option value="Plein soleil">Plein soleil (Full Sun)</option>
+                <option value="Mi-ombre">Mi-ombre (Partial Shade)</option>
+                <option value="Lumière indirecte">Lumière indirecte (Indirect Light)</option>
+                <option value="Ombre">Ombre (Full Shade)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-charcoal-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs text-critical-600 hidden" id="error-exposure">Please choose an exposure level.</p>
+          </div>
+
+          <div class="space-y-1">
+            <label for="modal-watering" class="block text-xs font-semibold text-charcoal-700">
+              Watering (Arrosage) <span class="text-critical-600">*</span>
+            </label>
+            <div class="relative">
+              <select id="modal-watering" name="watering" required
+                class="w-full appearance-none bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 pl-3 pr-8 focus-ring cursor-pointer">
+                <option value="">Select watering...</option>
+                <option value="Fréquent">Fréquent (Frequent)</option>
+                <option value="Modéré">Modéré (Moderate)</option>
+                <option value="Faible">Faible (Low)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-charcoal-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs text-critical-600 hidden" id="error-watering">Please choose watering frequency.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label for="modal-quantity" class="block text-xs font-semibold text-charcoal-700">
+              Quantity in Stock <span class="text-critical-600">*</span>
+            </label>
+            <input type="number" id="modal-quantity" name="quantity" min="0" placeholder="e.g. 15" required
+              class="w-full bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 px-3 focus-ring">
+            <p class="text-xs text-critical-600 hidden" id="error-quantity">Quantity must be 0 or higher.</p>
+          </div>
+
+          <div class="space-y-1">
+            <label for="modal-price" class="block text-xs font-semibold text-charcoal-700">
+              Unit Price (DH) <span class="text-critical-600">*</span>
+            </label>
+            <div class="relative">
+              <input type="number" id="modal-price" name="price" min="0" step="0.5" placeholder="e.g. 120" required
+                class="w-full bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 pl-3 pr-10 focus-ring">
+              <span
+                class="absolute inset-y-0 right-0 pr-3 flex items-center text-xs font-bold text-charcoal-500 pointer-events-none">DH</span>
+            </div>
+            <p class="text-xs text-critical-600 hidden" id="error-price">Price must be greater than 0.</p>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label for="modal-image" class="block text-xs font-semibold text-charcoal-700">
+            Image URL <span class="text-charcoal-400 font-normal">(Optional)</span>
+          </label>
+          <input type="url" id="modal-image" name="imageUrl" placeholder="https://images.unsplash.com/..."
+            class="w-full bg-charcoal-50 border border-charcoal-200 text-charcoal-900 text-sm rounded-xl py-2 px-3 focus-ring">
+          <p class="text-xs text-critical-600 hidden" id="error-image">Please enter a valid image URL.</p>
+        </div>
+
+        <div class="pt-4 border-t border-charcoal-100 flex items-center justify-end gap-3">
+          <button type="button" id="modal-cancel-btn"
+            class="px-4 py-2.5 rounded-xl border border-charcoal-200 text-charcoal-700 hover:bg-charcoal-100 text-sm font-medium transition-colors focus-ring cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="modal-submit-btn"
+            class="px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-medium shadow-xs transition-colors focus-ring cursor-pointer">
+            Save Plant
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
