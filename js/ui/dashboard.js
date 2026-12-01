@@ -1,6 +1,8 @@
 let alertItemsContainer = document.querySelector(".alert-items-container");
 
 export async function alertItemsLoading(plants) {
+    if (!alertItemsContainer) return;
+
     alertItemsContainer.innerHTML = "";
 
     plants.forEach(plant => {
