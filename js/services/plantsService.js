@@ -18,7 +18,7 @@ export async function getPlants() {
 }
 
 export async function createPlant(plant) {
-    try{
+    try {
         const response = await fetch(url, {
 
             method: 'POST',
@@ -28,7 +28,7 @@ export async function createPlant(plant) {
             body: JSON.stringify(plant)
         })
 
-        if(!response.ok){
+        if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status} ${response.statusText}`);
         }
         const result = await response.json();
@@ -36,16 +36,16 @@ export async function createPlant(plant) {
         return result;
 
 
-    }catch(error){
+    } catch (error) {
         console.error("Failed to create plant: ", error);
         throw error;
     }
 }
 
 export async function updatePlant(plant, id) {
-    try{
+    try {
 
-        const response = await fetch(`${url}/${id}`,{
+        const response = await fetch(`${url}/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -53,7 +53,7 @@ export async function updatePlant(plant, id) {
             body: JSON.stringify(plant)
         })
 
-        if(!response.ok){
+        if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status} ${response.statusText}`);
         }
 
@@ -62,8 +62,29 @@ export async function updatePlant(plant, id) {
         return result;
 
 
-    }catch(error){
+    } catch (error) {
         console.error("Failed to update plant: ", error);
+        throw error;
+    }
+}
+
+export async function deletePlant(id) {
+    try {
+        const response = await fetch(`${url}/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status} ${response.statusText}`);
+        }
+
+        const result = await response.json();
+
+        return result;
+
+    } catch (error) {
+        console.error("Failed to delete plant: ", error);
         throw error;
     }
 }

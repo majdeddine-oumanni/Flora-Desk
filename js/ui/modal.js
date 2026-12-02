@@ -1,4 +1,4 @@
-import { createPlant, updatePlant } from "../services/plantsService.js";
+import { createPlant, updatePlant, deletePlant } from "../services/plantsService.js";
 
 const DEFAULT_PLANT_IMAGE =
   "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=600&q=80";
@@ -285,5 +285,19 @@ export async function updateElement(event) {
       fields.submitBtn.disabled = false;
       fields.submitBtn.textContent = "Update Plant";
     }
+  }
+}
+
+// Delete a plant after user confirmation
+export async function deleteElement(id, plantName) {
+  const confirmed = confirm(`Are you sure you want to delete "${plantName}"?`);
+  if (!confirmed) return false;
+
+  try {
+    await deletePlant(id);
+    return true;
+  } catch (error) {
+    alert("Could not delete plant. Make sure json-server is running (npm run server).");
+    return false;
   }
 }
