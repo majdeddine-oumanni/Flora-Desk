@@ -37,7 +37,33 @@ export async function createPlant(plant) {
 
 
     }catch(error){
-        console.error("Failed to fetch plants: ", error);
+        console.error("Failed to create plant: ", error);
+        throw error;
+    }
+}
+
+export async function updatePlant(plant, id) {
+    try{
+
+        const response = await fetch(`${url}/${id}`,{
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(plant)
+        })
+
+        if(!response.ok){
+            throw new Error(`HTTP error! Status: ${response.status} ${response.statusText}`);
+        }
+
+        const result = await response.json();
+
+        return result;
+
+
+    }catch(error){
+        console.error("Failed to update plant: ", error);
         throw error;
     }
 }

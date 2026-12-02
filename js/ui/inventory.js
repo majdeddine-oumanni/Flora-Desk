@@ -12,7 +12,7 @@ export async function plantsLoading(plants) {
             class="bg-white rounded-2xl border border-charcoal-200 overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col group">
             <div class="relative h-48 w-full bg-charcoal-100 overflow-hidden">
               <img src="${plant.image}"
-                alt="Monstera Deliciosa leaves in bright room"
+                alt="${plant.name}"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
               <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                 <span
@@ -54,16 +54,18 @@ export async function plantsLoading(plants) {
                 </div>
                 <div class="flex items-center gap-1">
                   <button type="button"
-                    class="p-2 rounded-lg text-charcoal-500 hover:text-forest-800 hover:bg-forest-50 transition-colors focus-ring cursor-pointer"
-                    aria-label="Edit Monstera Deliciosa">
+                    data-id="${plant.id}"
+                    class="edit-btn p-2 rounded-lg text-charcoal-500 hover:text-forest-800 hover:bg-forest-50 transition-colors focus-ring cursor-pointer"
+                    aria-label="Edit ${plant.name}">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
                       stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
                     </svg>
                   </button>
                   <button type="button"
-                    class="p-2 rounded-lg text-charcoal-500 hover:text-critical-600 hover:bg-critical-50 transition-colors focus-ring cursor-pointer"
-                    aria-label="Delete Monstera Deliciosa">
+                    data-id="${plant.id}"
+                    class="delete-btn p-2 rounded-lg text-charcoal-500 hover:text-critical-600 hover:bg-critical-50 transition-colors focus-ring cursor-pointer"
+                    aria-label="Delete ${plant.name}">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
                       stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M3 6h18" />

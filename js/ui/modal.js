@@ -1,11 +1,8 @@
-import { createPlant } from "../services/plantsService.js";
+import { createPlant, updatePlant } from "../services/plantsService.js";
 
 const DEFAULT_PLANT_IMAGE =
   "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=600&q=80";
 
-/**
- * Resolve form field elements regardless of whether #plant-form is on add-plant.html or inventory.html modal.
- */
 function getFormFields(form) {
   return {
     name: form.querySelector("#plant-name, #modal-plant-name"),
@@ -21,48 +18,42 @@ function getFormFields(form) {
   };
 }
 
-
-function setFieldError(input, errorIds, message) {
+function showError(input, errorIds, message) {
   if (!input) return;
-
-  const errorEl = errorIds
-    .map((id) => document.getElementById(id))
-    .find(Boolean);
+  const errorEl = errorIds.map((id) => document.getElementById(id)).find(Boolean);
 
   if (message) {
     input.classList.add("input-error");
-    input.setAttribute("aria-invalid", "true");
     if (errorEl) {
       errorEl.textContent = message;
       errorEl.classList.remove("hidden");
     }
   } else {
     input.classList.remove("input-error");
-    input.removeAttribute("aria-invalid");
     if (errorEl) {
       errorEl.classList.add("hidden");
     }
   }
 }
 
-
-function showFeedback(feedbackEl, type, htmlMessage) {
+function showMessage(feedbackEl, type, text) {
   if (!feedbackEl) return;
 
   feedbackEl.classList.remove("hidden", "form-feedback-success", "form-feedback-error");
-  feedbackEl.classList.add(
-    type === "success" ? "form-feedback-success" : "form-feedback-error"
-  );
-  feedbackEl.innerHTML = htmlMessage;
+  if (type === "success") {
+    feedbackEl.classList.add("form-feedback-success");
+  } else {
+    feedbackEl.classList.add("form-feedback-error");
+  }
+  feedbackEl.textContent = text;
 }
 
-function clearFeedback(feedbackEl) {
+function clearMessage(feedbackEl) {
   if (!feedbackEl) return;
   feedbackEl.classList.add("hidden");
   feedbackEl.classList.remove("form-feedback-success", "form-feedback-error");
-  feedbackEl.innerHTML = "";
+  feedbackEl.textContent = "";
 }
-
 
 export function updateImagePreview(url) {
   const previewImg = document.getElementById("image-preview");
@@ -77,200 +68,222 @@ export function updateImagePreview(url) {
     return;
   }
 
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      throw new Error("Invalid protocol");
-    }
-    previewImg.onload = () => {
-      previewImg.classList.remove("hidden");
-      placeholder.classList.add("hidden");
-    };
-    previewImg.onerror = () => {
-      previewImg.classList.add("hidden");
-      placeholder.classList.remove("hidden");
-    };
-    previewImg.src = trimmed;
-  } catch {
+  previewImg.onload = () => {
+    previewImg.classList.remove("hidden");
+    placeholder.classList.add("hidden");
+  };
+  previewImg.onerror = () => {
     previewImg.classList.add("hidden");
     placeholder.classList.remove("hidden");
-  }
+  };
+  previewImg.src = trimmed;
 }
 
-function isValidHttpUrl(value) {
-  try {
-    const parsed = new URL(value);
-    return parsed.protocol === "http:" || parsed.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
-
-export async function createElement(event) {
-  if (event && typeof event.preventDefault === "function") {
-    event.preventDefault();
-  }
-
-  const form =
-    (event && event.currentTarget instanceof HTMLFormElement
-      ? event.currentTarget
-      : null) || document.getElementById("plant-form");
-
-  if (!form) return null;
-
+// validateing the form inputs and return a plant object or null if invalid
+function readAndValidateForm(form) {
   const fields = getFormFields(form);
-  clearFeedback(fields.feedback);
+  clearMessage(fields.feedback);
 
-  const name = fields.name?.value.trim() || "";
-  const scientificName = fields.scientificName?.value.trim() || "";
-  const category = fields.category?.value.trim() || "";
-  const exposition = fields.exposition?.value.trim() || "";
-  const watering = fields.watering?.value.trim() || "";
-  const quantityRaw = fields.quantity?.value.trim() || "";
-  const priceRaw = fields.price?.value.trim() || "";
-  const image = fields.image?.value.trim() || "";
+  const name = fields.name.value.trim();
+  const scientificName = fields.scientificName.value.trim();
+  const category = fields.category.value.trim();
+  const exposition = fields.exposition.value.trim();
+  const watering = fields.watering.value.trim();
+  const quantity = Number(fields.quantity.value);
+  const price = Number(fields.price.value);
+  const image = fields.image.value.trim();
 
   let isValid = true;
 
   if (!name) {
-    setFieldError(fields.name, ["error-name", "error-plant-name"], "Common name is required.");
+    showError(fields.name, ["error-name", "error-plant-name"], "Common name is required.");
     isValid = false;
   } else {
-    setFieldError(fields.name, ["error-name", "error-plant-name"], "");
+    showError(fields.name, ["error-name", "error-plant-name"], "");
   }
 
-  setFieldError(fields.scientificName, ["error-scientific-name"], "");
-
   if (!category) {
-    setFieldError(fields.category, ["error-category"], "Please select a plant category.");
+    showError(fields.category, ["error-category"], "Please select a category.");
     isValid = false;
   } else {
-    setFieldError(fields.category, ["error-category"], "");
+    showError(fields.category, ["error-category"], "");
   }
 
   if (!exposition) {
-    setFieldError(fields.exposition, ["error-exposition", "error-exposure"], "Please select sun exposure.");
+    showError(fields.exposition, ["error-exposition", "error-exposure"], "Please select sun exposure.");
     isValid = false;
   } else {
-    setFieldError(fields.exposition, ["error-exposition", "error-exposure"], "");
+    showError(fields.exposition, ["error-exposition", "error-exposure"], "");
   }
 
   if (!watering) {
-    setFieldError(fields.watering, ["error-watering"], "Please select watering frequency.");
+    showError(fields.watering, ["error-watering"], "Please select watering frequency.");
     isValid = false;
   } else {
-    setFieldError(fields.watering, ["error-watering"], "");
+    showError(fields.watering, ["error-watering"], "");
   }
 
-  const quantityNum = Number(quantityRaw);
-  if (quantityRaw === "" || !Number.isInteger(quantityNum) || quantityNum < 0) {
-    setFieldError(fields.quantity, ["error-quantity"], "Quantity must be 0 or higher.");
+  if (fields.quantity.value === "" || Number.isNaN(quantity) || quantity < 0) {
+    showError(fields.quantity, ["error-quantity"], "Quantity must be 0 or higher.");
     isValid = false;
   } else {
-    setFieldError(fields.quantity, ["error-quantity"], "");
+    showError(fields.quantity, ["error-quantity"], "");
   }
 
-  const priceNum = Number(priceRaw);
-  if (priceRaw === "" || Number.isNaN(priceNum) || priceNum <= 0) {
-    setFieldError(fields.price, ["error-price"], "Price must be greater than 0.");
+  if (fields.price.value === "" || Number.isNaN(price) || price <= 0) {
+    showError(fields.price, ["error-price"], "Price must be greater than 0.");
     isValid = false;
   } else {
-    setFieldError(fields.price, ["error-price"], "");
+    showError(fields.price, ["error-price"], "");
   }
 
-  if (image && !isValidHttpUrl(image)) {
-    setFieldError(fields.image, ["error-image"], "Please enter a valid http/https image URL.");
-    isValid = false;
-  } else {
-    setFieldError(fields.image, ["error-image"], "");
-  }
+  if (!isValid) return null;
 
-  if (!isValid) {
-    const firstInvalid = form.querySelector('[aria-invalid="true"]');
-    if (firstInvalid) firstInvalid.focus();
-    return null;
-  }
-
-  const newPlant = {
-    id: `plt-${Date.now().toString().slice(-6)}`,
+  return {
     name,
     scientificName,
     category,
     exposition,
     watering,
-    quantity: quantityNum,
-    price: priceNum,
+    quantity,
+    price,
     image: image || DEFAULT_PLANT_IMAGE,
   };
+}
 
-  const submitBtn = fields.submitBtn;
-  const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+// opening the modal and fill the inputs with the selected plant
+export function openEditModal(plant) {
+  const modal = document.getElementById("plant-modal");
+  const form = document.getElementById("plant-form");
+  const modalTitle = document.getElementById("modal-title");
+  if (!modal || !form || !plant) return;
 
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.classList.add("btn-loading");
-    submitBtn.innerHTML = `
-      <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-      </svg>
-      <span>Saving Plant...</span>
-    `;
+  const fields = getFormFields(form);
+  clearMessage(fields.feedback);
+
+  fields.name.value = plant.name || "";
+  fields.scientificName.value = plant.scientificName || "";
+  fields.category.value = plant.category || "";
+  fields.exposition.value = plant.exposition || "";
+  fields.watering.value = plant.watering || "";
+  fields.quantity.value = plant.quantity ?? "";
+  fields.price.value = plant.price ?? "";
+  fields.image.value = plant.image || "";
+
+  form.dataset.editingId = plant.id;
+
+  if (modalTitle) {
+    modalTitle.textContent = "Edit Plant";
+  }
+  if (fields.submitBtn) {
+    fields.submitBtn.textContent = "Update Plant";
+  }
+
+  modal.classList.remove("hidden");
+}
+
+// Close the modal and reset the form
+export function closeModal() {
+  const modal = document.getElementById("plant-modal");
+  const form = document.getElementById("plant-form");
+  if (!modal || !form) return;
+
+  const fields = getFormFields(form);
+  clearMessage(fields.feedback);
+  form.reset();
+  delete form.dataset.editingId;
+
+  showError(fields.name, ["error-name", "error-plant-name"], "");
+  showError(fields.category, ["error-category"], "");
+  showError(fields.exposition, ["error-exposition", "error-exposure"], "");
+  showError(fields.watering, ["error-watering"], "");
+  showError(fields.quantity, ["error-quantity"], "");
+  showError(fields.price, ["error-price"], "");
+
+  modal.classList.add("hidden");
+}
+
+// Create a new plant
+export async function createElement(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const fields = getFormFields(form);
+  const plantData = readAndValidateForm(form);
+  if (!plantData) return null;
+
+  const newPlant = {
+    id: `plt-${Date.now().toString().slice(-6)}`,
+    ...plantData,
+  };
+
+  if (fields.submitBtn) {
+    fields.submitBtn.disabled = true;
+    fields.submitBtn.textContent = "Saving...";
   }
 
   try {
     const createdPlant = await createPlant(newPlant);
     form.reset();
     updateImagePreview("");
-
-    const isAddPage = Boolean(document.getElementById("add-plant-content"));
-
-    if (fields.feedback) {
-      fields.feedback.classList.remove("hidden", "form-feedback-success", "form-feedback-error");
-      fields.feedback.classList.add("form-feedback-success");
-      fields.feedback.innerHTML = `
-        <div class="flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-            <polyline points="22 4 12 14.01 9 11.01" />
-          </svg>
-          <span class="feedback-text"></span>
-        </div>
-      `;
-      const textSpan = fields.feedback.querySelector(".feedback-text");
-      const strongName = document.createElement("strong");
-      strongName.textContent = createdPlant.name;
-      textSpan.append(strongName, " has been added to your inventory!");
-      if (isAddPage) {
-        const link = document.createElement("a");
-        link.href = "inventory.html";
-        link.className = "underline font-bold ml-1 hover:text-forest-900";
-        link.textContent = "View in Inventory \u2192";
-        textSpan.append(" ", link);
-      }
-    }
-
+    showMessage(
+      fields.feedback,
+      "success",
+      `${createdPlant.name} has been added to your inventory!`
+    );
     return createdPlant;
   } catch (error) {
-    showFeedback(
+    showMessage(
       fields.feedback,
       "error",
-      `<div class="flex items-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
-        <span>Could not save plant. Please make sure the local JSON server is running (<code>npm run server</code>).</span>
-      </div>`
+      "Could not save plant. Make sure json-server is running (npm run server)."
     );
     return null;
   } finally {
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.classList.remove("btn-loading");
-      submitBtn.innerHTML = originalBtnHtml;
+    if (fields.submitBtn) {
+      fields.submitBtn.disabled = false;
+      fields.submitBtn.textContent = "Save Plant to Inventory";
+    }
+  }
+}
+
+// Update an existing plant
+export async function updateElement(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const fields = getFormFields(form);
+  const id = form.dataset.editingId;
+  if (!id) return null;
+
+  const plantData = readAndValidateForm(form);
+  if (!plantData) return null;
+
+  const updatedPlant = {
+    id,
+    ...plantData,
+  };
+
+  if (fields.submitBtn) {
+    fields.submitBtn.disabled = true;
+    fields.submitBtn.textContent = "Updating...";
+  }
+
+  try {
+    const result = await updatePlant(updatedPlant, id);
+    closeModal();
+    return result;
+  } catch (error) {
+    showMessage(
+      fields.feedback,
+      "error",
+      "Could not update plant. Make sure json-server is running (npm run server)."
+    );
+    return null;
+  } finally {
+    if (fields.submitBtn) {
+      fields.submitBtn.disabled = false;
+      fields.submitBtn.textContent = "Update Plant";
     }
   }
 }
