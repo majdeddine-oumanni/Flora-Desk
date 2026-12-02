@@ -4,6 +4,7 @@ import { alertItemsLoading } from "./ui/dashboard.js";
 import {
   createElement,
   updateElement,
+  deleteElement,
   openEditModal,
   closeModal,
   updateImagePreview,
@@ -37,17 +38,31 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // Open Edit modal when clicking an edit button on a plant card
+  // Open Edit modal or Delete plant when clicking card action buttons
   const cardsContainer = document.querySelector(".cards-container");
   if (cardsContainer) {
-    cardsContainer.addEventListener("click", (event) => {
+    cardsContainer.addEventListener("click", async (event) => {
       const editBtn = event.target.closest(".edit-btn");
-      if (!editBtn) return;
+      if (editBtn) {
+        const plantId = editBtn.dataset.id;
+        const selectedPlant = allPlants.find((plant) => plant.id === plantId);
+        if (selectedPlant) {
+          openEditModal(selectedPlant);
+        }
+        return;
+      }
 
-      const plantId = editBtn.dataset.id;
-      const selectedPlant = allPlants.find((plant) => plant.id === plantId);
-      if (selectedPlant) {
-        openEditModal(selectedPlant);
+      const deleteBtn = event.target.closest(".delete-btn");
+      if (deleteBtn) {
+        const plantId = deleteBtn.dataset.id;
+        const selectedPlant = allPlants.find((plant) => plant.id === plantId);
+        const plantName = selectedPlant ? selectedPlant.name : "this plant";
+
+        const deleted = await deleteElement(plantId, plantName);
+        if (deleted) {
+          allPlants = await getPlants();
+          plantsLoading(allPlants);
+        }
       }
     });
   }
