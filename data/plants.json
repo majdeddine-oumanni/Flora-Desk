@@ -4,10 +4,10 @@
       "id": "plt-001",
       "name": "Menthe Verte",
       "scientificName": "Mentha spicata",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
       "watering": "Fréquent",
-      "quantity": 46,
+      "quantity": 3,
       "price": 15,
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
@@ -1329,6 +1329,17 @@
       "watering": "Fréquent",
       "quantity": 100,
       "price": 230,
+      "image": "https://cdn.mos.cms.futurecdn.net/gD7iviD8XcqNEmZ2JhWa3o-1600-80.jpg.webp"
+    },
+    {
+      "id": "plt-449726",
+      "name": "Yassmina",
+      "scientificName": "mentha",
+      "category": "Plante d'intérieur",
+      "exposition": "Plein soleil",
+      "watering": "Fréquent",
+      "quantity": 21,
+      "price": 112,
       "image": "https://cdn.mos.cms.futurecdn.net/gD7iviD8XcqNEmZ2JhWa3o-1600-80.jpg.webp"
     }
   ]

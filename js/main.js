@@ -1,23 +1,58 @@
 import { plantsLoading } from "./ui/inventory.js";
 import { getPlants } from "./services/plantsService.js";
 import { alertItemsLoading } from "./ui/dashboard.js";
-import { createElement, updateImagePreview } from "./ui/modal.js";
+import {
+  createElement,
+  updateElement,
+  openEditModal,
+  closeModal,
+  updateImagePreview,
+} from "./ui/modal.js";
+
+let allPlants = [];
 
 document.addEventListener("DOMContentLoaded", async () => {
   // Date formatting (Dashboard page)
   const dateEl = document.getElementById("date");
   if (dateEl) {
     const today = new Date();
-    const formatted = today.toLocaleDateString("en-US", {
+    dateEl.textContent = today.toLocaleDateString("en-US", {
       weekday: "long",
       year: "numeric",
       month: "long",
       day: "numeric",
     });
-    dateEl.textContent = formatted;
   }
 
-  // Add New Plant form submit & live image preview
+  // Modal close buttons
+  const closeBtn = document.getElementById("modal-close-btn");
+  const cancelBtn = document.getElementById("modal-cancel-btn");
+  const modalBackdrop = document.getElementById("plant-modal");
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", (event) => {
+      if (event.target === modalBackdrop) closeModal();
+    });
+  }
+
+  // Open Edit modal when clicking an edit button on a plant card
+  const cardsContainer = document.querySelector(".cards-container");
+  if (cardsContainer) {
+    cardsContainer.addEventListener("click", (event) => {
+      const editBtn = event.target.closest(".edit-btn");
+      if (!editBtn) return;
+
+      const plantId = editBtn.dataset.id;
+      const selectedPlant = allPlants.find((plant) => plant.id === plantId);
+      if (selectedPlant) {
+        openEditModal(selectedPlant);
+      }
+    });
+  }
+
+  // Handle Add / Edit form submit
   const plantForm = document.getElementById("plant-form");
   if (plantForm) {
     const imageInput = plantForm.querySelector("#plant-image, #modal-image");
@@ -29,15 +64,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     plantForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const createdPlant = await createElement(event);
 
-      // If created from the inventory modal, refresh the inventory grid
-      if (createdPlant && document.querySelector(".cards-container")) {
-        try {
-          const updatedPlants = await getPlants();
-          plantsLoading(updatedPlants);
-        } catch (error) {
-          console.error("Failed to refresh inventory after creation:", error);
+      // If editingId is set, update existing plant; otherwise create new plant
+      if (plantForm.dataset.editingId) {
+        const updated = await updateElement(event);
+        if (updated) {
+          allPlants = await getPlants();
+          plantsLoading(allPlants);
+        }
+      } else {
+        const created = await createElement(event);
+        if (created && cardsContainer) {
+          allPlants = await getPlants();
+          plantsLoading(allPlants);
         }
       }
     });
@@ -45,40 +84,40 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Load plants for Dashboard & Inventory pages
   const needsPlantsData =
-    document.querySelector(".cards-container") ||
+    cardsContainer ||
     document.querySelector(".alert-items-container") ||
     document.getElementById("plantVarietie");
 
   if (!needsPlantsData) return;
 
   try {
-    const plants = await getPlants();
+    allPlants = await getPlants();
 
-    plantsLoading(plants);
+    plantsLoading(allPlants);
 
-    const alertPlants = plants.filter((plant) => plant.quantity <= 5);
+    const alertPlants = allPlants.filter((plant) => plant.quantity <= 5);
     alertItemsLoading(alertPlants);
 
-    /////////// Dashboard Stats rendering /////////////
+    // Dashboard stats
     const plantVarietieEl = document.getElementById("plantVarietie");
     if (plantVarietieEl) {
-      const uniquePlants = new Set(plants.map((plant) => plant.category));
-      plantVarietieEl.textContent = uniquePlants.size;
+      const uniqueCategories = new Set(allPlants.map((plant) => plant.category));
+      plantVarietieEl.textContent = uniqueCategories.size;
     }
 
     const totalStockEl = document.getElementById("totalStock");
     if (totalStockEl) {
-      const totalItemsInStock = plants.reduce((sum, plant) => sum + Number(plant.quantity), 0);
-      totalStockEl.textContent = totalItemsInStock;
+      const totalItems = allPlants.reduce((sum, plant) => sum + Number(plant.quantity), 0);
+      totalStockEl.textContent = totalItems;
     }
 
     const stockValueEl = document.getElementById("stock-value");
     if (stockValueEl) {
-      const stockValue = plants.reduce(
+      const totalValue = allPlants.reduce(
         (sum, plant) => sum + Number(plant.quantity) * Number(plant.price),
         0
       );
-      stockValueEl.innerHTML = `${stockValue} <span class="text-lg font-semibold text-forest-800">DH</span>`;
+      stockValueEl.innerHTML = `${totalValue} <span class="text-lg font-semibold text-forest-800">DH</span>`;
     }
 
     const alertPlantsEl = document.querySelector("#alert-plants");
