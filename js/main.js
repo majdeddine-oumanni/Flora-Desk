@@ -1,5 +1,5 @@
 import { plantsLoading } from "./ui/inventory.js";
-import { getPlants } from "./services/plantsService.js";
+import { getPlants, searchByName } from "./services/plantsService.js";
 import { alertItemsLoading } from "./ui/dashboard.js";
 import {
   createElement,
@@ -143,3 +143,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Unable to load plants data:", error);
   }
 });
+
+const searchInput = document.getElementById("plant-search");
+let foundedItems = [];
+searchInput.addEventListener("keydown", async (e)=>{
+  if(searchInput.value){
+    if(e.key === 'Enter'){
+      foundedItems = await searchByName(searchInput.value);
+      plantsLoading(foundedItems);
+    }
+  }
+})

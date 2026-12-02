@@ -88,3 +88,22 @@ export async function deletePlant(id) {
         throw error;
     }
 }
+
+export async function searchByName(name) {
+    try{
+        const response = await fetch(`${url}?name=${name}`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status} ${response.statusText}`);
+        }
+
+        const result = await response.json();
+
+        return result;
+
+    }catch(error){
+        console.error("research was failed : ", error);
+        throw error;
+    }
+    
+}
