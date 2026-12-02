@@ -5,6 +5,17 @@ export async function plantsLoading(plants) {
 
     cardsContainer.innerHTML = "";
 
+    const emptyState = document.getElementById("empty-state");
+    if (emptyState) {
+        if (plants.length === 0) {
+            emptyState.classList.remove("hidden");
+            emptyState.classList.add("flex");
+        } else {
+            emptyState.classList.add("hidden");
+            emptyState.classList.remove("flex");
+        }
+    }
+
     plants.forEach(plant => {
         let isCriticalStock = plant.quantity < 5;
         cardsContainer.innerHTML += `
