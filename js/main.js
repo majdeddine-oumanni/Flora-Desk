@@ -1,6 +1,7 @@
 import { plantsLoading } from "./ui/inventory.js";
 import { getPlants, filterPlants } from "./services/plantsService.js";
 import { alertItemsLoading } from "./ui/dashboard.js";
+import { getCityCoordinates, getCityWeather } from "./services/weatherService.js";
 import {
   createElement,
   updateElement,
@@ -189,3 +190,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Unable to load plants data:", error);
   }
 });
+
+const cityData = await getCityWeather("Safi");
+
+console.log(cityData);
