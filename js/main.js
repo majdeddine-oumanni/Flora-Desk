@@ -1,5 +1,5 @@
 import { plantsLoading } from "./ui/inventory.js";
-import { getPlants, searchByName } from "./services/plantsService.js";
+import { getPlants, filterPlants } from "./services/plantsService.js";
 import { alertItemsLoading } from "./ui/dashboard.js";
 import {
   createElement,
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const deleted = await deleteElement(plantId, plantName);
         if (deleted) {
           allPlants = await getPlants();
-          plantsLoading(allPlants);
+          applyFilters();
         }
       }
     });
@@ -85,19 +85,65 @@ document.addEventListener("DOMContentLoaded", async () => {
         const updated = await updateElement(event);
         if (updated) {
           allPlants = await getPlants();
-          plantsLoading(allPlants);
+          applyFilters();
         }
       } else {
         const created = await createElement(event);
         if (created && cardsContainer) {
           allPlants = await getPlants();
-          plantsLoading(allPlants);
+          applyFilters();
         }
       }
     });
   }
 
-  // Load plants for Dashboard & Inventory pages
+  // search and filters
+  const searchInput = document.getElementById("plant-search");
+  const categoryFilter = document.getElementById("category-filter");
+  const sortDropdown = document.getElementById("sort-dropdown");
+  const clearFiltersBtn = document.getElementById("clear-filters-btn");
+  let searchTimer;
+
+  async function applyFilters() {
+    if (!cardsContainer) return;
+
+    const query = searchInput ? searchInput.value.trim() : "";
+    const category = categoryFilter ? categoryFilter.value : "all";
+    const sortValue = sortDropdown ? sortDropdown.value : "name-asc";
+
+    try {
+      const filteredPlants = await filterPlants(query, category, sortValue);
+      plantsLoading(filteredPlants);
+    } catch (error) {
+      console.error("Failed to filter plants:", error);
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilters, 300);
+    });
+  }
+
+  if (categoryFilter) {
+    categoryFilter.addEventListener("change", applyFilters);
+  }
+
+  if (sortDropdown) {
+    sortDropdown.addEventListener("change", applyFilters);
+  }
+
+  if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      if (categoryFilter) categoryFilter.value = "all";
+      if (sortDropdown) sortDropdown.value = "name-asc";
+      applyFilters();
+    });
+  }
+
+  // load plants for Dashboard & Inventory pages
   const needsPlantsData =
     cardsContainer ||
     document.querySelector(".alert-items-container") ||
@@ -108,7 +154,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     allPlants = await getPlants();
 
-    plantsLoading(allPlants);
+    applyFilters();
 
     const alertPlants = allPlants.filter((plant) => plant.quantity <= 5);
     alertItemsLoading(alertPlants);
@@ -117,13 +163,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const plantVarietieEl = document.getElementById("plantVarietie");
     if (plantVarietieEl) {
       const uniqueCategories = new Set(allPlants.map((plant) => plant.category));
-      plantVarietieEl.textContent = uniqueCategories.size;
+      plantVarietieEl.textContent = uniqueCategories.size.toLocaleString();
     }
 
     const totalStockEl = document.getElementById("totalStock");
     if (totalStockEl) {
       const totalItems = allPlants.reduce((sum, plant) => sum + Number(plant.quantity), 0);
-      totalStockEl.textContent = totalItems;
+      totalStockEl.textContent = totalItems.toLocaleString();
     }
 
     const stockValueEl = document.getElementById("stock-value");
@@ -132,7 +178,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         (sum, plant) => sum + Number(plant.quantity) * Number(plant.price),
         0
       );
-      stockValueEl.innerHTML = `${totalValue} <span class="text-lg font-semibold text-forest-800">DH</span>`;
+      stockValueEl.innerHTML = `${totalValue.toLocaleString()} <span class="text-lg font-semibold text-forest-800">DH</span>`;
     }
 
     const alertPlantsEl = document.querySelector("#alert-plants");
@@ -143,14 +189,3 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Unable to load plants data:", error);
   }
 });
-
-const searchInput = document.getElementById("plant-search");
-let foundedItems = [];
-searchInput.addEventListener("keydown", async (e)=>{
-  if(searchInput.value){
-    if(e.key === 'Enter'){
-      foundedItems = await searchByName(searchInput.value);
-      plantsLoading(foundedItems);
-    }
-  }
-})
