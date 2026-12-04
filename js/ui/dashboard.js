@@ -27,4 +27,62 @@ export async function alertItemsLoading(plants) {
             </div>
         `
     });
-} 
+}
+
+export function weatherDataPosting(weather){
+
+  const condition = getWeatherCondition(weather.current.weather_code);
+  
+  const message = getWeatherMessage(weather.current.temperature_2m);
+
+  document.getElementById("temp").textContent = `${weather.current.temperature_2m}°C`;
+
+  document.getElementById("condition").textContent = condition;
+
+  document.getElementById("wind").textContent = `${weather.current.wind_speed_10m} km/h`;
+
+  document.getElementById("rain").textContent = `${weather.current.precipitation} mm`;
+
+  document.getElementById("message").textContent = message;
+
+}
+
+
+
+function getWeatherMessage(temperature) {
+
+    if (temperature >= 30) {
+        return "Hot weather. Protect your plants from strong sunlight.";
+    }
+
+    if (temperature <= 10) {
+        return "Cold weather. Protect sensitive plants from low temperatures.";
+    }
+
+    return "Good weather. Conditions are suitable for outdoor plants.";
+}
+
+
+
+function getWeatherCondition(code) {
+
+    if (code === 0) return "Clear Sky";
+
+    if (code === 1) return "Mainly Clear";
+
+    if (code === 2) return "Partly Cloudy";
+
+    if (code === 3) return "Cloudy";
+
+    if (code === 45 || code === 48) return "Foggy";
+
+    if (code >= 51 && code <= 67) return "Rainy";
+
+    if (code >= 71 && code <= 77) return "Snowy";
+
+    if (code >= 80 && code <= 82) return "Rain Showers";
+
+    if (code >= 95 && code <= 99) return "Thunderstorm";
+
+    return "Unknown";
+}

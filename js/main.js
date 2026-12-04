@@ -1,6 +1,7 @@
 import { plantsLoading } from "./ui/inventory.js";
 import { getPlants, filterPlants } from "./services/plantsService.js";
-import { alertItemsLoading } from "./ui/dashboard.js";
+import { alertItemsLoading, weatherDataPosting } from "./ui/dashboard.js";
+import { getCityWeather } from "./services/weatherService.js";
 import {
   createElement,
   updateElement,
@@ -9,6 +10,7 @@ import {
   closeModal,
   updateImagePreview,
 } from "./ui/modal.js";
+import { weatherDataRendering } from "./ui/weather.js";
 
 let allPlants = [];
 
@@ -188,4 +190,46 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (error) {
     console.error("Unable to load plants data:", error);
   }
+});
+
+
+const cityInput = document.getElementById("weather-city-select");
+
+const defaultCity = "Safi";
+
+
+
+try {
+    const data = await getCityWeather(defaultCity);
+
+    if (document.getElementById("temp")) {
+        weatherDataPosting(data);
+    }
+
+    if (cityInput) {
+        weatherDataRendering(data, defaultCity);
+        cityInput.value = defaultCity;
+    }
+} catch (error) {
+    console.error("Weather error:", error);
+}
+
+cityInput.value = defaultCity;
+
+cityInput.addEventListener("keydown", async (event) => {
+
+    if (event.key === "Enter") {
+
+        const city = cityInput.value.trim();
+
+        if (!city) return;
+
+        try {
+            const data = await getCityWeather(city);
+            weatherDataRendering(data, city);
+
+        } catch (error) {
+            console.error("Weather error:", error);
+        }
+    }
 });
